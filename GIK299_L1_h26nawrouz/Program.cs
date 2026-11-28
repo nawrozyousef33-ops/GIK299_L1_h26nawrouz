@@ -1,0 +1,129 @@
+﻿using System;
+using System. Globalization;
+
+namespace GIK299_L1_h26nawrouz
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            // bool som styr huvudloopen (krav: while-loop med bool)
+            bool running = true;
+
+            while (running)
+            {
+                // Skriv ut menyn
+                Console.WriteLine();
+                Console.WriteLine("=== Wind chill-kalkylator ===");
+                Console.WriteLine("  1. Beräkna Wind chill-faktor");
+                Console.WriteLine("  2. Avsluta");
+                Console.Write("Ditt val: ");
+                string choice = Console.ReadLine();
+
+                // switch-sats för menyvalet (krav)
+                switch (choice)
+                {
+                    case "1":
+                        CalculateWct();
+                        break;
+                    case "2":
+                        Console.WriteLine();
+                        Console.WriteLine("Tack för att du använde programmet. Hej då!");
+                        running = false;
+                        break;
+                    default:
+                        // Ogiltigt menyval: tala om det och låt användaren försöka igen
+                        Console.WriteLine("Ogiltigt val. Skriv 1 eller 2 och försök igen.");
+                        break;
+                }
+            }
+        }
+
+        static void CalculateWct()
+        {
+            // Variabler av typen double (krav)
+            double temperatur;
+            double vindhastighet;
+            double wct;
+
+            Console.WriteLine();
+
+            // --- Läs in temperatur (upprepa tills giltigt tal) ---
+            while (true)
+            {
+                Console.Write("    Ange utetemperatur i Celsius (t.ex. -10): ");
+                if (TryParseDouble(Console.ReadLine(), out temperatur))
+                    break;
+                Console.WriteLine("    Fel: Du måste ange ett tal. Försök igen.");
+            }
+
+            // --- Läs in enhet för vindhastighet ---
+            bool isMs = false;
+            while (true)
+            {
+                Console.Write("    Är vindhastigheten i km/h eller m/s? (skriv 'km/h' eller 'm/s'): ");
+                string unit = (Console.ReadLine() ?? "").Trim().ToLower();
+                if (unit == "km/h") { isMs = false; break; }
+                if (unit == "m/s") { isMs = true; break; }
+                Console.WriteLine("    Fel: Skriv antingen km/h eller m/s.");
+            }
+
+            // --- Läs in vindhastighet ---
+            while (true)
+            {
+                Console.Write("    Ange vindhastighet i " + (isMs ? "m/s" : "km/h") + ": ");
+                if (TryParseDouble(Console.ReadLine(), out vindhastighet) && vindhastighet >= 0)
+                    break;
+                Console.WriteLine("    Fel: Du måste ange ett tal som är 0 eller större. Försök igen.");
+            }
+
+            // Om vindhastigheten är i m/s räknar vi om till km/h (m/s * 3,6 = km/h)
+            if (isMs)
+            {
+                vindhastighet = vindhastighet * 3.6;
+            }
+
+            // Beräkna WCT enligt formeln. Math.Pow används för upphöjt till.
+            double vPow = Math.Pow(vindhastighet, 0.16);
+            wct = 13.12 + 0.6215 * temperatur - 11.37 * vPow + 0.3965 * temperatur * vPow;
+
+            // Skriv ut resultatet med en decimal ("F1")
+            Console.WriteLine();
+            Console.WriteLine("    Wind chill-faktorn är " + wct.ToString("F1") + " grader.");
+
+            // Klassificering med if-else-kedja (krav).
+            // Ordningen är viktig: vi testar från varmast till kallast.
+            string klass;
+            if (wct > -25)
+            {
+                klass = "Kallt";
+            }
+            else if (wct >= -35)
+            {
+                klass = "Mycket kallt";
+            }
+            else if (wct >= -60)
+            {
+                klass = "Risk för frostskada";
+            }
+            else
+            {
+                klass = "Stor risk för frostskada";
+            }
+
+            Console.WriteLine("    Klassificering: " + klass);
+        }
+
+        // Hjälpmetod: läser både 3.5 och 3,5 som decimaltal
+        static bool TryParseDouble(string input, out double result)
+        {
+            if (input == null)
+            {
+                result = 0;
+                return false;
+            }
+            input = input.Trim().Replace(',', '.');
+            return double.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out result);
+        }
+    }
+}
