@@ -5,6 +5,13 @@ namespace GIK299_L1_h26nawrouz
 {
     internal class Program
     {
+           // När jag använde debuggern kunde jag se värdena på olika variabler. temperaturen var 
+           // -10 grader och jag såg att vindhastigheten hade omvandlats från 10 m/s till 36 km/h.
+           // När jag gick vidare till nästa rad såg jag att wct blev ungefär -20,3 grader.
+        
+           // Debuggern hjälper mig att hitta fel eftersom jag kan följa koden steg för steg och se hur 
+           // variablernas värden ändras. Om resultatet blir fel kan jag lättare förstå var felet  
+           // uppstår, till exempel vid omvandlingen av vindhastigheten eller vid beräkningen av WCT.
         static void Main(string[] args)
         {
             // bool som styr huvudloopen (krav: while-loop med bool)
