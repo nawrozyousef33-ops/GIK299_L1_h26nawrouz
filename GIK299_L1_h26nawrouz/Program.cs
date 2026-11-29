@@ -86,7 +86,9 @@ namespace GIK299_L1_h26nawrouz
             // Beräkna WCT enligt formeln. Math.Pow används för upphöjt till.
             double vPow = Math.Pow(vindhastighet, 0.16);
             wct = 13.12 + 0.6215 * temperatur - 11.37 * vPow + 0.3965 * temperatur * vPow;
-
+           // Jag använde debuggern och såg att vindhastigheten
+           // omvandlades från 10 m/s till 36 km/h.
+           // Jag kontrollerade också att WCT blev cirka -20,3 grader.
             // Skriv ut resultatet med en decimal ("F1")
             Console.WriteLine();
             Console.WriteLine("    Wind chill-faktorn är " + wct.ToString("F1") + " grader.");
